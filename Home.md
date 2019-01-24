@@ -10,3 +10,11 @@ I'll admit to being somewhat inspired by Golang's [json.Unmarshal](https://godoc
     1. clean and readable
     1. fast and efficient
     1. thread safe
+
+## Usage
+
+See [[How-To-Guide]] for usage instructions.
+
+## Questions
+
+See [[FAQ]].
