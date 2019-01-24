@@ -6,7 +6,7 @@ If you create a set of related components and properties, you can navigate that 
 
 ### JSON Serialization
 
-If you use standard structs and arrays in CF, the values are mostly type-less. Meaning SerializeJson will often decide to add or remove double-quotes, express things it things are numbers in scientific notation, express things it thinks are booleans (but aren't) as unquoted JSON booleans. There are lots of issues with SerializeJson. You are probably already aware of them. 
+If you use standard structs and arrays in CF, the values are mostly type-less. Meaning SerializeJson will often decide to add or remove double-quotes, express things it _thinks_ are numbers in scientific notation, express things it _assumes_ are booleans (but aren't) as unquoted JSON booleans. There are lots of issues with SerializeJson. You are probably already aware of them.
 
 We have found that if you use nested components with properties of correct specified types, you will get much cleaner, more consistent and predictable serialization.
 
@@ -15,4 +15,4 @@ We have found that if you use nested components with properties of correct speci
 Where I work we have been using components for a while that are nested types with component properties, etc. We were loading them with a system where all objects extend a BaseValueObject that contains a `loadFromStruct()` method that
 dynamically and recursively loads the component and all of its children. But, when we started using them for APIs that respond with deeply nested types, it got very, very _slow_.
 
-I created cfc_loader out of necessity. An example large payload was taking 1,300 milliseconds just to load the CFCs. By writing a system that generates clean efficient code and converting to simple, non-extended CFCs, I was able to shave about 95% of that time off. Now, that "worst case" example takes about 60 milliseconds.
+I created cfc_loader out of necessity. An example large payload was taking 1,300 milliseconds to populate a response component (containing thousands of deeply nested components and values). By writing a system that generates clean efficient code and converting to simple, non-extended CFCs, I was able to shave about 95% of that time off. Now, that "worst case" example takes about 60 milliseconds.
