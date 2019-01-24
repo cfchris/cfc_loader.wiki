@@ -13,7 +13,7 @@ I'll admit to being somewhat inspired by Golang's [json.Unmarshal](https://godoc
 
 ## Usage
 
-See [[How-To-Guide]] for usage instructions.
+See [[How To Guide|How-To-Guide]] for usage instructions.
 
 ## Questions
 
