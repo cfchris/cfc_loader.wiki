@@ -1,3 +1,7 @@
+* [Why use "data components"?](#documentation)
+* [Why did you write cfc_loader?](#why-did-you-make-cfc_loader)
+* [What if it throws an error?](#what-if-it-throws-an-error)
+
 ## Why use components with properties for API request/response in CFML?
 
 ### Documentation
@@ -16,3 +20,7 @@ Where I work we have been using components for a while that are nested types wit
 dynamically and recursively loads the component and all of its children. But, when we started using them for APIs that respond with deeply nested types, it got very, very _slow_.
 
 I created cfc_loader out of necessity. An example large payload was taking 1,300 milliseconds to populate a response component (containing thousands of deeply nested components and values). By writing a system that generates clean efficient code and converting to simple, non-extended CFCs, I was able to shave about 95% of that time off. Now, that "worst case" example takes about 60 milliseconds.
+
+## What if it throws an error?
+
+The "component loaders" that are generated are straightforward, readable code. The stacktrace should make it clear which component loader the error occurred in. And it should be easy to read the code and determine the cause of the error. If this happens to you, please log an issue against the repo and include the generated loader (and example data) as an attachment.
